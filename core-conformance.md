@@ -1,15 +1,14 @@
-# VerifiedMark 0.2 conformance
+# VerifiedMark 0.3 conformance
 
-[Portafilter `v0.2.0`](https://github.com/bradwestness/portafilter/releases/tag/v0.2.0)
+Portafilter
 ([JSR `@bradwestness/portafilter`](https://jsr.io/@bradwestness/portafilter))
-targets [VerifiedMark Core 0.2](https://github.com/bradwestness/verifiedmark/blob/v0.2.0/SPEC.md) (`verifiedmark-core/0.2`)
-with the frozen [TypeScript profile](typescript-profile) (`verifiedmark-ts/0.1`,
-[upstream spec](https://github.com/bradwestness/verifiedmark/blob/v0.2.4/profiles/typescript.md))
-and emits [`verifiedmark-report/0.2`](https://verifiedmark.westness.cc/schemas/verify-report.v0.2.schema.json)
-reports. The frozen Core `v0.2.0` reference is pinned to
-`3dcc2150369b735473c713cfd31edaed0d92d289`, and the upstream TypeScript and
-checked JavaScript profile corpus is pinned to VerifiedMark `v0.2.4`
-(`a025b2b819ebeb2fa2d747ce01bcbe3bc9378dea` / `a025b2b8`). Execution conformance
+targets the [VerifiedMark Core 0.3 draft](https://github.com/bradwestness/verifiedmark/blob/f123861bc2d4a1dc87532f2a4efddd94caabbf10/SPEC.md) (`verifiedmark-core/0.3`)
+with the [TypeScript profile](typescript-profile) (`verifiedmark-ts/0.2`,
+[upstream spec](https://github.com/bradwestness/verifiedmark/blob/f123861bc2d4a1dc87532f2a4efddd94caabbf10/profiles/typescript.md))
+and emits [`verifiedmark-report/0.3`](https://verifiedmark.westness.cc/schemas/verify-report.v0.3.schema.json)
+reports with per-subject `evidence[]`. The upstream VerifiedMark Core `0.3`
+reference and profile corpus are pinned to
+`f123861bc2d4a1dc87532f2a4efddd94caabbf10` (`f123861b`). Execution conformance
 remains partial, as reported in `extensions.core_conformance`: arbitrary
 general collections beyond bounded integer arrays and bytes, structured
 state/event payloads, optional `coverage`/`mutation` gates, and additional
@@ -26,7 +25,7 @@ executable foreign ABIs remain unimplemented and fail closed.
   exhaustive state machines, interaction sequences, portable scalar examples,
   virtual HTTP request and response bytes, portable integer and byte calls,
   immutable and optional record invariants, and seeded stateful host operations.
-- CI runs all 8/8 [upstream TypeScript and checked JavaScript verdicts](https://github.com/bradwestness/verifiedmark/blob/a025b2b819ebeb2fa2d747ce01bcbe3bc9378dea/conformance/typescript-verdicts.json) from VerifiedMark `v0.2.4` (`a025b2b8`, frozen `verifiedmark-ts/0.1` on `verifiedmark-core/0.2`) and validates the emitted `verifiedmark-report/0.2` reports with the frozen reference. CI also runs the shared proof, examples, and counterexample checks (both default and `--wide` 64-bit integer bounds) for both TypeScript and checked JavaScript.
+- CI runs all 8/8 [upstream TypeScript and checked JavaScript verdicts](https://github.com/bradwestness/verifiedmark/blob/f123861bc2d4a1dc87532f2a4efddd94caabbf10/conformance/typescript-verdicts.json) from VerifiedMark `f123861b` (`verifiedmark-ts/0.2` on `verifiedmark-core/0.3`) and validates the emitted `verifiedmark-report/0.3` reports with the pinned reference. CI also runs the shared proof, examples, counterexample (`default`, `--wide`), and Core `0.3` (`--probe-03`) checks for both TypeScript and checked JavaScript.
 
 Run `deno task ci` for the structural and executable checks.
 Run `deno task conformance:reports ../verifiedmark` with Git, Python 3, and a
@@ -39,7 +38,7 @@ the 8/8 upstream profile verdicts in the same audit.
 
 | Core section | Exercised by the TypeScript profile                                                                                                                                                                                                                                                                                                                                                   | Remaining work                                                                                                                              |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2–5          | Strict UTF-8, portable scalar/byte/bounded-array (`Array<i32                                                                                                                                                                                                                                                                                                                          | i64>`,`List<i32                                                                                                                             |
+| 2–5          | Strict UTF-8, portable scalar, byte, bounded integer array (`Array<i32>`, `Array<i64>`, `List<i32>`, `List<i64>`), immutable and mutable (`mut T`) record, and `Option` signatures in both TypeScript and checked JavaScript, constants, permission ceilings, monotonic `Steps`/`Operations` budget ceilings, and entry/exit record invariants with alias rejection.                  | Arbitrary general collections beyond bounded integer arrays and host capability extensions beyond the documented ports.                     |
 | 6–7          | Scalar and byte contract overlays, checked and mixed-width (`i32` + `i64`) BigInt arithmetic, exact-width bitwise operations, UTF-16 predicates, byte and bounded array loads (`len`, `is_empty`, `load`, `load_u8`, bounded `forall`), `old(...)` pre-state and frame conditions on `mut T` parameters, and call preconditions across acyclic graphs.                                | Arbitrary nested collections and additional imported types.                                                                                 |
 | 8            | Scalar, binary, and bounded integer-array tables, fenced byte cases, confined file fixtures, seeded integer, byte, and `buf(len_lo..=len_hi, val_lo..=val_hi)` fuzzing with endpoint coverage and structured witnesses, virtual HTTP bytes, clock, database, filesystem, stdout, and RNG. Simulations run across scalar, portable BigInt, and virtual-host modules in both TS and JS. | General structured fixtures, composed fuzz and simulation properties, and binary database and filesystem ports.                             |
 | 9            | Finite-string state machines (TS and checked JS), tagged transition results, terminal checks, closed topology, and pure scalar, portable BigInt, and effectful shared-host sequences spanning linked modules with non-empty stdout assertions.                                                                                                                                        | Structured state and event payloads.                                                                                                        |
